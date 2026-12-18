@@ -26,6 +26,7 @@ const eslintConfig = defineConfig([
 
       "@stylistic/semi": ["error", "never"],
       "@stylistic/comma-dangle": ["error", "always-multiline"],
+      "@stylistic/comma-spacing": "error",
       "@stylistic/quotes": ["error", "double", { avoidEscape: true }],
       "@stylistic/indent": ["error", 2],
       "@stylistic/eol-last": ["error", "always"],

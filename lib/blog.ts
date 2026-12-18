@@ -1,6 +1,8 @@
 import "server-only"
+
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
+
 import matter from "gray-matter"
 import { cache, type ComponentType } from "react"
 import { z } from "zod"
@@ -42,12 +44,12 @@ export async function getAllPosts(): Promise<PostMetadata[]> {
   const slugs = await getAllSlugs()
   const posts = await Promise.all(slugs.map(readMetadata))
   return posts.sort(
-    (a, b) => b.date.getTime() - a.date.getTime() || a.slug.localeCompare(b.slug)
+    (a, b) => b.date.getTime() - a.date.getTime() || a.slug.localeCompare(b.slug),
   )
 }
 
 export const getPost = cache(async (
-  slug: string
+  slug: string,
 ): Promise<{ meta: PostMetadata; Content: ComponentType } | null> => {
   const slugs = await getAllSlugs()
   if (!slugs.includes(slug)) {

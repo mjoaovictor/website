@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState } from "react"
+import { cn } from "cn"
 import { CircleCheck, CircleDashed } from "lucide-react"
 import {
   arfcnToFrequency,
@@ -12,7 +12,8 @@ import {
   MIN_ARFCN,
   MIN_FREQUENCY_MHZ,
 } from "nr-arfcn"
-import { cn } from "cn"
+import { useId, useState } from "react"
+
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import {
@@ -71,8 +72,8 @@ function parse(field: Field, text: string): Pick<CalculatorState, "error" | "car
         carrier: {
           arfcn,
           frequencyMhz: arfcnToFrequency(arfcn),
-          exact: true
-        }
+          exact: true,
+        },
       }
     }
 
@@ -86,8 +87,8 @@ function parse(field: Field, text: string): Pick<CalculatorState, "error" | "car
       carrier: {
         arfcn,
         frequencyMhz: arfcnToFrequency(arfcn),
-        exact
-      }
+        exact,
+      },
     }
   } catch (error) {
     if (!(error instanceof RangeError)) {
@@ -112,8 +113,8 @@ function Formula({ arfcn }: { arfcn: number }) {
   ] as const
 
   return (
-    <details className="mt-8 group">
-      <summary className="py-3 text-sm cursor-pointer select-none text-muted-foreground hover:text-foreground">
+    <details className="group mt-8">
+      <summary className="cursor-pointer py-3 text-sm text-muted-foreground select-none hover:text-foreground">
         <span className="group-open:hidden">Show</span>
         <span className="hidden group-open:inline">Hide</span> Formula
       </summary>
@@ -130,7 +131,7 @@ function Formula({ arfcn }: { arfcn: number }) {
           {formatMhz(arfcnToFrequency(arfcn))} MHz
         </span>
       </div>
-      <dl className="flex flex-wrap pb-6 mt-4 text-xs gap-x-5 gap-y-1 text-muted-foreground">
+      <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1 pb-6 text-xs text-muted-foreground">
         {parameters.map(([symbol, subscript, value]) => (
           <div key={`${symbol}${subscript}`} className="flex gap-1.5">
             <dt>{symbol}<sub>{subscript}</sub></dt>
@@ -149,18 +150,18 @@ function Bands({ arfcn }: { arfcn: number | null }) {
   return (
     <section aria-labelledby="bands-heading" className="mt-8">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="bands-heading" className="text-xl font-semibold tracking-tight">
+        <h2 className="text-xl font-semibold tracking-tight" id="bands-heading">
           Bands
         </h2>
         {arfcn !== null && (
-          <p className="text-sm text-muted-foreground" aria-live="polite">
+          <p aria-live="polite" className="text-sm text-muted-foreground">
             {matches.length === 1 ? "1 match" : `${matches.length} matches`}
           </p>
         )}
       </div>
 
       {matches.length === 0 ? (
-        <p className="py-6 mt-3 text-sm border-t text-muted-foreground">
+        <p className="mt-3 border-t py-6 text-sm text-muted-foreground">
           {arfcn === null
             ? "Enter an NR-ARFCN or a frequency to see the NR operating bands that include it."
             : `No NR operating band includes NR-ARFCN ${arfcn}.`}
@@ -197,7 +198,7 @@ function Bands({ arfcn }: { arfcn: number | null }) {
                 <TableCell>
                   <span className="inline-flex items-center gap-2">
                     {match.duplexMode}
-                    <Badge variant="secondary" className="font-mono">{match.direction}</Badge>
+                    <Badge className="font-mono" variant="secondary">{match.direction}</Badge>
                   </span>
                 </TableCell>
                 <TableCell className="font-mono tabular-nums">
@@ -215,7 +216,7 @@ function Bands({ arfcn }: { arfcn: number | null }) {
                       On Raster
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="text-muted-foreground">
+                    <Badge className="text-muted-foreground" variant="outline">
                       <CircleDashed aria-hidden />
                       Off Raster
                     </Badge>
@@ -286,23 +287,23 @@ export function NrArfcnCalculator({ initialArfcn }: { initialArfcn: string }) {
               key={input.field}
               className={cn("flex flex-col gap-2", index === 1 && "sm:col-start-3")}
             >
-              <label htmlFor={`${id}-${input.field}`} className="text-sm font-medium">
+              <label className="text-sm font-medium" htmlFor={`${id}-${input.field}`}>
                 {input.label}
               </label>
               <Input
+                aria-describedby={messageId}
+                aria-invalid={hasError || undefined}
+                autoComplete="off"
+                className="h-11 px-3 font-mono"
                 id={`${id}-${input.field}`}
+                inputMode={input.inputMode}
+                spellCheck={false}
                 value={input.value}
                 onChange={(event) => handleChange(input.field, event.target.value)}
-                inputMode={input.inputMode}
-                autoComplete="off"
-                spellCheck={false}
-                aria-invalid={hasError || undefined}
-                aria-describedby={messageId}
-                className="px-3 font-mono h-11"
               />
               <p
-                id={messageId}
                 className={cn("text-xs", hasError ? "text-destructive" : "text-muted-foreground")}
+                id={messageId}
               >
                 {hasError ? error : input.hint}
               </p>

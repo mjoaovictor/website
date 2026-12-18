@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+
 import { getAllPosts } from "@/lib/blog"
 import { tools } from "@/lib/tools"
 
@@ -30,8 +31,8 @@ function Section({
       <div>
         {children}
         <Link
+          className="mt-6 inline-block text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
           href={href}
-          className="inline-block mt-6 text-sm underline text-muted-foreground underline-offset-4 decoration-border hover:text-foreground hover:decoration-foreground"
         >
           {linkLabel}
         </Link>
@@ -45,18 +46,18 @@ export default async function Page() {
 
   return (
     <div className="py-8 sm:py-16">
-      <h1 className="text-4xl font-semibold leading-snug tracking-tight text-balance">
+      <h1 className="text-4xl leading-snug font-semibold tracking-tight text-balance">
         Hi, I&apos;m João. I&nbsp;automate and explain Telecom Engineering.
       </h1>
       <p className="mt-3 mb-16 max-w-prose text-muted-foreground">
         This site is my playground for tools, automation, and whatever I&apos;m learning next.
       </p>
 
-      <Section title="Tools" href="/tools" linkLabel="All Tools">
+      <Section href="/tools" linkLabel="All Tools" title="Tools">
         <ul className="flex flex-col gap-8">
           {tools.map(({ href, title, description }) => (
             <li key={href} className="relative">
-              <Link href={href} className={rowLinkClass}>
+              <Link className={rowLinkClass} href={href}>
                 {title}
               </Link>
               <p className="mt-1 max-w-prose text-muted-foreground">
@@ -68,11 +69,11 @@ export default async function Page() {
       </Section>
 
       {posts.length > 0 && (
-        <Section title="Blog" href="/blog" linkLabel="All Posts">
+        <Section href="/blog" linkLabel="All Posts" title="Blog">
           <ul className="flex flex-col gap-8">
             {posts.map(({ slug, title, description }) => (
               <li key={slug} className="relative">
-                <Link href={`/blog/${slug}`} className={rowLinkClass}>
+                <Link className={rowLinkClass} href={`/blog/${slug}`}>
                   {title}
                 </Link>
                 <p className="mt-1 max-w-prose text-muted-foreground">

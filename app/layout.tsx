@@ -1,30 +1,32 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
-import "./globals.css";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { siteConfig } from "@/lib/site-config";
-import { openGraphBase } from "@/lib/seo";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { JsonLd } from "@/components/json-ld";
-import { ThemeProvider } from "next-themes";
+import "./globals.css"
+
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import type { Metadata } from "next"
+import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google"
+import { ThemeProvider } from "next-themes"
+
+import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
+import { JsonLd } from "@/components/json-ld"
+import { openGraphBase } from "@/lib/seo"
+import { siteConfig } from "@/lib/site-config"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-});
+})
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
+})
 
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
   style: ["normal", "italic"],
-});
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   openGraph: openGraphBase,
   twitter: { card: "summary_large_image" },
-};
+}
 
 const jsonLd = {
   "@graph": [
@@ -57,25 +59,25 @@ const jsonLd = {
       publisher: { "@id": siteConfig.personId },
     },
   ],
-};
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable}`}
       suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable}`}
+      lang="en"
     >
-      <body className="flex flex-col min-h-dvh">
+      <body className="flex min-h-dvh flex-col">
         <JsonLd data={jsonLd} />
         <ThemeProvider
+          disableTransitionOnChange
+          enableSystem
           attribute="class"
           defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
         >
           <Header />
-          <main id="main" className="flex-1 w-full max-w-3xl px-4 mx-auto">
+          <main className="mx-auto w-full max-w-3xl flex-1 px-4" id="main">
             {children}
           </main>
           <Footer />
@@ -84,5 +86,5 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SpeedInsights />
       </body>
     </html>
-  );
+  )
 }

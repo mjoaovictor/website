@@ -12,18 +12,18 @@ function Node({ x, width, label }: { x: number; width: number; label: string }) 
   return (
     <>
       <rect
-        x={x}
-        y={NODE_TOP}
-        width={width}
+        className="fill-muted stroke-border"
         height={NODE_HEIGHT}
         rx={6}
-        className="fill-muted stroke-border"
+        width={width}
+        x={x}
+        y={NODE_TOP}
       />
       <text
+        className="fill-foreground font-medium"
+        textAnchor="middle"
         x={x + width / 2}
         y={NODE_TOP + 20}
-        textAnchor="middle"
-        className="fill-foreground font-medium"
       >
         {label}
       </text>
@@ -34,10 +34,10 @@ function Node({ x, width, label }: { x: number; width: number; label: string }) 
 function Span({ x1, x2, label }: { x1: number; x2: number; label: string }) {
   return (
     <>
-      <text x={(x1 + x2) / 2} y={12} textAnchor="middle" className="fill-muted-foreground">
+      <text className="fill-muted-foreground" textAnchor="middle" x={(x1 + x2) / 2} y={12}>
         {label}
       </text>
-      <path d={`M${x1} 15v8M${x1} 19H${x2}M${x2} 15v8`} className="stroke-muted-foreground/60" />
+      <path className="stroke-muted-foreground/60" d={`M${x1} 15v8M${x1} 19H${x2}M${x2} 15v8`} />
     </>
   )
 }
@@ -58,14 +58,14 @@ function Pipe({
   return (
     <>
       <rect
-        x={x}
-        y={y}
-        width={width}
+        className="fill-background stroke-muted-foreground/60"
         height={height}
         rx={6}
-        className="fill-background stroke-muted-foreground/60"
+        width={width}
+        x={x}
+        y={y}
       />
-      <text x={x + width / 2} y={y + 17} textAnchor="middle" className="fill-muted-foreground">
+      <text className="fill-muted-foreground" textAnchor="middle" x={x + width / 2} y={y + 17}>
         {label}
       </text>
     </>
@@ -79,24 +79,24 @@ function QosFlow({ y, label }: { y: number; label: string }) {
   return (
     <>
       <rect
-        x={left}
-        y={y - 10}
-        width={right - left}
+        className="fill-background stroke-accent [fill-opacity:0.9]"
         height={20}
         rx={4}
-        className="fill-background stroke-accent [fill-opacity:0.9]"
+        width={right - left}
+        x={left}
+        y={y - 10}
       />
-      <text x={(left + right) / 2} y={y + 4.5} textAnchor="middle" className="fill-foreground font-medium">
+      <text className="fill-foreground font-medium" textAnchor="middle" x={(left + right) / 2} y={y + 4.5}>
         {label}
       </text>
       <line
-        x1={UPF.x + UPF.width + 8}
-        y1={y}
-        x2={DATA_NETWORK.x - 8}
-        y2={y}
-        markerStart="url(#qos-model-arrow)"
-        markerEnd="url(#qos-model-arrow)"
         className="stroke-muted-foreground"
+        markerEnd="url(#qos-model-arrow)"
+        markerStart="url(#qos-model-arrow)"
+        x1={UPF.x + UPF.width + 8}
+        x2={DATA_NETWORK.x - 8}
+        y1={y}
+        y2={y}
       />
     </>
   )
@@ -106,14 +106,14 @@ function Interface({ x, label }: { x: number; label: string }) {
   return (
     <>
       <line
-        x1={x}
-        y1={NODE_TOP + NODE_HEIGHT + 4}
-        x2={x}
-        y2={316}
-        strokeDasharray="3 3"
         className="stroke-muted-foreground/60"
+        strokeDasharray="3 3"
+        x1={x}
+        x2={x}
+        y1={NODE_TOP + NODE_HEIGHT + 4}
+        y2={316}
       />
-      <text x={x} y={332} textAnchor="middle" className="fill-muted-foreground">
+      <text className="fill-muted-foreground" textAnchor="middle" x={x} y={332}>
         {label}
       </text>
     </>
@@ -126,11 +126,11 @@ export function QosModelDiagram() {
       {/* Scrolls on narrow screens so labels stay readable instead of shrinking */}
       <div className="overflow-x-auto">
         <svg
-          viewBox="0 0 740 338"
-          role="img"
           aria-labelledby="qos-model-title qos-model-desc"
-          fontSize={13}
           className="w-full min-w-150"
+          fontSize={13}
+          role="img"
+          viewBox="0 0 740 338"
         >
           <title id="qos-model-title">PDU Session</title>
           <desc id="qos-model-desc">
@@ -142,19 +142,19 @@ export function QosModelDiagram() {
           <defs>
             <marker
               id="qos-model-arrow"
-              viewBox="0 0 8 8"
+              markerHeight={8}
+              markerWidth={8}
+              orient="auto-start-reverse"
               refX={7}
               refY={4}
-              markerWidth={8}
-              markerHeight={8}
-              orient="auto-start-reverse"
+              viewBox="0 0 8 8"
             >
-              <path d="M0 0L8 4L0 8z" className="fill-muted-foreground" />
+              <path className="fill-muted-foreground" d="M0 0L8 4L0 8z" />
             </marker>
           </defs>
 
-          <Span x1={UE.x} x2={GNODEB.x + GNODEB.width} label="5G Radio Access Network" />
-          <Span x1={UPF.x} x2={UPF.x + UPF.width} label="5G Core" />
+          <Span label="5G Radio Access Network" x1={UE.x} x2={GNODEB.x + GNODEB.width} />
+          <Span label="5G Core" x1={UPF.x} x2={UPF.x + UPF.width} />
 
           <Node {...UE} label="UE" />
           <Node {...GNODEB} label="gNodeB" />
@@ -162,33 +162,33 @@ export function QosModelDiagram() {
           <Node {...DATA_NETWORK} label="Data Network" />
 
           <rect
-            x={UE.x + 28}
-            y={66}
-            width={UPF.x + UPF.width - 10 - (UE.x + 28)}
+            className="fill-background/70 stroke-muted-foreground/60"
             height={220}
             rx={6}
-            className="fill-background/70 stroke-muted-foreground/60"
+            width={UPF.x + UPF.width - 10 - (UE.x + 28)}
+            x={UE.x + 28}
+            y={66}
           />
           <text
+            className="fill-foreground font-medium"
+            textAnchor="middle"
             x={GNODEB.x + GNODEB.width / 2}
             y={84}
-            textAnchor="middle"
-            className="fill-foreground font-medium"
           >
             PDU Session
           </text>
 
-          <Pipe {...RADIO_PIPE} y={100} height={98} label="Data Radio Bearer 1" />
-          <Pipe {...RADIO_PIPE} y={212} height={62} label="Data Radio Bearer 2" />
-          <Pipe {...N3_PIPE} y={100} height={174} label="GTP-U Tunnel" />
+          <Pipe {...RADIO_PIPE} height={98} label="Data Radio Bearer 1" y={100} />
+          <Pipe {...RADIO_PIPE} height={62} label="Data Radio Bearer 2" y={212} />
+          <Pipe {...N3_PIPE} height={174} label="GTP-U Tunnel" y={100} />
 
-          <QosFlow y={140} label="QoS Flow A (5QI x)" />
-          <QosFlow y={176} label="QoS Flow B (5QI y)" />
-          <QosFlow y={252} label="QoS Flow C (5QI z)" />
+          <QosFlow label="QoS Flow A (5QI x)" y={140} />
+          <QosFlow label="QoS Flow B (5QI y)" y={176} />
+          <QosFlow label="QoS Flow C (5QI z)" y={252} />
 
-          <Interface x={(UE.x + UE.width + GNODEB.x) / 2} label="Uu" />
-          <Interface x={(GNODEB.x + GNODEB.width + UPF.x) / 2} label="N3" />
-          <Interface x={(UPF.x + UPF.width + DATA_NETWORK.x) / 2} label="N6" />
+          <Interface label="Uu" x={(UE.x + UE.width + GNODEB.x) / 2} />
+          <Interface label="N3" x={(GNODEB.x + GNODEB.width + UPF.x) / 2} />
+          <Interface label="N6" x={(UPF.x + UPF.width + DATA_NETWORK.x) / 2} />
         </svg>
       </div>
       <figcaption>

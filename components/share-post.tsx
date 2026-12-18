@@ -1,8 +1,9 @@
 "use client"
 
-import { Check, Link as LinkIcon, Share2, Share as ShareIcon } from "lucide-react"
 import { cn } from "cn"
+import { Check, Link as LinkIcon, Share as ShareIcon, Share2 } from "lucide-react"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+
 import { WhatsAppIcon } from "@/components/icons"
 import { Button, buttonVariants } from "@/components/ui/button"
 
@@ -57,22 +58,22 @@ export function SharePost({ title, url, className }: SharePostProps) {
   return (
     <div className={cn("flex items-center gap-2", className)}>
       {canShare ? (
-        <Button variant="outline" size="sm" onClick={handleShare}>
+        <Button size="sm" variant="outline" onClick={handleShare}>
           <Share2 className="size-4" />
           Share
         </Button>
       ) : (
         <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
           className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+          href={whatsappHref}
+          rel="noopener noreferrer"
+          target="_blank"
         >
           <WhatsAppIcon className="size-4.5" />
           Share
         </a>
       )}
-      <Button variant="outline" size="sm" onClick={handleCopy}>
+      <Button size="sm" variant="outline" onClick={handleCopy}>
         {copyStatus === "copied" ? (
           <Check className="size-4" />
         ) : (

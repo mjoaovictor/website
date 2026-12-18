@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+
 import { pageMetadata } from "@/lib/seo"
 import { tools } from "@/lib/tools"
 
@@ -18,12 +19,12 @@ export default function Page() {
       <p className="mt-2 text-muted-foreground">
         Tools for telecommunications and software development.
       </p>
-      <ul className="flex flex-col gap-8 py-8 mt-8 border-t">
+      <ul className="mt-8 flex flex-col gap-8 border-t py-8">
         {tools.map(({ href, title, description }) => (
           <li key={href} className="relative">
             <Link
-              href={href}
               className="text-lg font-medium tracking-tight underline-offset-6 after:absolute after:inset-0 hover:underline"
+              href={href}
             >
               {title}
             </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
-import { pageMetadata } from "@/lib/seo"
+
 import Content from "@/content/privacy.mdx"
+import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
@@ -18,7 +19,7 @@ export default function Page() {
         What this site collects and why.
       </p>
 
-      <div className="prose prose-neutral dark:prose-invert mt-8 max-w-none border-t pt-8 *:first:mt-0">
+      <div className="prose mt-8 max-w-none border-t pt-8 prose-neutral *:first:mt-0 dark:prose-invert">
         <Content />
       </div>
     </div>

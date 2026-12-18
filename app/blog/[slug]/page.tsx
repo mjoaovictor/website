@@ -1,12 +1,14 @@
+import "katex/dist/katex.min.css"
+
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+
 import { JsonLd } from "@/components/json-ld"
 import { SharePost } from "@/components/share-post"
 import { getAllSlugs, getPost } from "@/lib/blog"
 import { pageMetadata } from "@/lib/seo"
 import { siteConfig } from "@/lib/site-config"
-import "katex/dist/katex.min.css"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -43,19 +45,19 @@ export default async function Page({ params }: Props) {
                   "@type": "ListItem",
                   position: 1,
                   name: "Home",
-                  item: siteConfig.url
+                  item: siteConfig.url,
                 },
                 {
                   "@type": "ListItem",
                   position: 2,
                   name: "Blog",
-                  item: `${siteConfig.url}/blog`
+                  item: `${siteConfig.url}/blog`,
                 },
                 {
                   "@type": "ListItem",
                   position: 3,
                   name: meta.title,
-                  item: url
+                  item: url,
                 },
               ],
             },
@@ -63,8 +65,8 @@ export default async function Page({ params }: Props) {
         }}
       />
       <Link
-        href="/blog"
         className="text-sm text-muted-foreground underline-offset-6 hover:text-foreground hover:underline"
+        href="/blog"
       >
         &larr; Blog
       </Link>
@@ -75,8 +77,8 @@ export default async function Page({ params }: Props) {
         {meta.description}
       </p>
       <time
+        className="mt-3 block font-mono text-sm text-muted-foreground"
         dateTime={meta.date.toISOString()}
-        className="block mt-3 font-mono text-sm text-muted-foreground"
       >
         {meta.date.toLocaleDateString("en-US", {
           year: "numeric",
@@ -86,10 +88,10 @@ export default async function Page({ params }: Props) {
         })}
       </time>
 
-      <div className="prose prose-neutral dark:prose-invert mt-8 max-w-none border-t pt-8 font-serif prose-headings:font-sans prose-table:font-sans prose-figure:font-sans *:first:mt-0">
+      <div className="prose mt-8 max-w-none border-t pt-8 font-serif prose-neutral *:first:mt-0 dark:prose-invert prose-headings:font-sans prose-figure:font-sans prose-table:font-sans">
         <Content />
       </div>
-      <SharePost title={meta.title} url={url} className="mt-8 border-t pt-8" />
+      <SharePost className="mt-8 border-t pt-8" title={meta.title} url={url} />
     </article>
   )
 }

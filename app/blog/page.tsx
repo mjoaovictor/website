@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+
 import { getAllPosts } from "@/lib/blog"
 import { pageMetadata } from "@/lib/seo"
 
@@ -40,14 +41,14 @@ export default async function Page() {
                   <li key={slug} className="relative">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                       <Link
-                        href={`/blog/${slug}`}
                         className="text-lg font-medium tracking-tight underline-offset-6 after:absolute after:inset-0 hover:underline"
+                        href={`/blog/${slug}`}
                       >
                         {title}
                       </Link>
                       <time
+                        className="shrink-0 font-mono text-sm text-muted-foreground"
                         dateTime={date.toISOString()}
-                        className="font-mono text-sm shrink-0 text-muted-foreground"
                       >
                         {date.toLocaleDateString("en-US", {
                           month: "short",

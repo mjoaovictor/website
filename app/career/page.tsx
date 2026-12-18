@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 // import { Download } from "lucide-react"
 // import { buttonVariants } from "@/components/ui/button"
 // import { cn } from "cn"
@@ -103,9 +104,9 @@ function Timeline({ entries }: { entries: Entry[] }) {
         >
           <span
             aria-hidden
-            className="absolute left-0 z-10 border rounded-full top-2 size-3 border-muted-foreground bg-background sm:left-48"
+            className="absolute top-2 left-0 z-10 size-3 rounded-full border border-muted-foreground bg-background sm:left-48"
           />
-          <p className="font-mono text-sm tabular-nums text-muted-foreground sm:sticky sm:top-20 sm:self-start sm:pt-1 sm:pr-4">
+          <p className="font-mono text-sm text-muted-foreground tabular-nums sm:sticky sm:top-20 sm:self-start sm:pt-1 sm:pr-4">
             <time dateTime={start}>
               {formatDate(start)}
             </time>
@@ -125,7 +126,7 @@ function Timeline({ entries }: { entries: Entry[] }) {
               {location && ` · ${location}`}
             </p>
             {(summary || highlights) && (
-              <div className="mt-3 prose prose-neutral dark:prose-invert *:first:mt-0 *:last:mb-0">
+              <div className="prose mt-3 prose-neutral *:first:mt-0 *:last:mb-0 dark:prose-invert">
                 {summary && <p>{summary}</p>}
                 {highlights && (
                   <ul>
@@ -158,7 +159,7 @@ export default function Page() {
             jobTitle: current?.title,
             worksFor: current && {
               "@type": "Organization",
-              name: current.organization
+              name: current.organization,
             },
             alumniOf: education.map((entry) => ({
               "@type": "EducationalOrganization",
@@ -188,14 +189,14 @@ export default function Page() {
         */}
       </div>
 
-      <section className="pt-8 mt-8 border-t">
+      <section className="mt-8 border-t pt-8">
         <h2 className="mb-6 text-xl font-semibold tracking-tight">
           Experience
         </h2>
         <Timeline entries={experience} />
       </section>
 
-      <section className="pt-8 mt-8 border-t">
+      <section className="mt-8 border-t pt-8">
         <h2 className="mb-6 text-xl font-semibold tracking-tight">
           Education
         </h2>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { siteConfig } from "@/lib/site-config"
 
 type OpenGraph = NonNullable<Metadata["openGraph"]>

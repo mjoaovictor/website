@@ -33,22 +33,22 @@ export async function GET() {
     `# ${siteConfig.name}\n\n> ${summary}\n`,
     section(
       "Blog",
-      posts.map(({ slug, title, description }) => ({ title, path: `/blog/${slug}`, description }))
+      posts.map(({ slug, title, description }) => ({ title, path: `/blog/${slug}`, description })),
     ),
     section(
       "Tools",
-      tools.map(({ href, title, description }) => ({ title, path: href, description }))
+      tools.map(({ href, title, description }) => ({ title, path: href, description })),
     ),
     section("Pages", [
       {
         title: "Home",
         path: "/",
-        description: "The home page."
+        description: "The home page.",
       },
       {
         title: "Career",
         path: "/career",
-        description: "Where I've been and what I built."
+        description: "Where I've been and what I built.",
       },
       ...Object.entries(siteConfig.socials).map(([title, path]) => ({ title, path })),
     ]),
@@ -56,12 +56,12 @@ export async function GET() {
       {
         title: "Privacy",
         path: "/privacy",
-        description: "Privacy policy."
+        description: "Privacy policy.",
       },
       {
         title: "Sitemap",
         path: "/sitemap.xml",
-        description: "All public pages."
+        description: "All public pages.",
       },
     ]),
   ]

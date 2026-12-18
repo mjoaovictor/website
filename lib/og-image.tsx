@@ -1,6 +1,8 @@
-import { ImageResponse } from "next/og"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
+
+import { ImageResponse } from "next/og"
+
 import { siteConfig } from "@/lib/site-config"
 
 export const ogSize = { width: 1200, height: 630 }
@@ -115,6 +117,6 @@ export function renderOgImage({ title, description }: {
         { name: "Geist", data: geistSemiBold, weight: 600, style: "normal" },
         { name: "Geist Mono", data: geistMono, weight: 400, style: "normal" },
       ],
-    }
+    },
   )
 }

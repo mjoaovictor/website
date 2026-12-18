@@ -1,5 +1,5 @@
-import type { NextConfig } from "next"
 import createMDX from "@next/mdx"
+import type { NextConfig } from "next"
 
 const csp = [
   "default-src 'self'",
@@ -21,17 +21,17 @@ const nextConfig: NextConfig = {
       {
         source: "/tools/link-budget-calculator",
         destination: "/",
-        permanent: true
+        permanent: true,
       },
       {
         source: "/blog/5g-link-budget",
         destination: "/",
-        permanent: true
+        permanent: true,
       },
       {
         source: "/blog/pdu-sessions",
         destination: "/blog/5g-pdu-sessions",
-        permanent: true
+        permanent: true,
       },
     ]
   },
@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
+}
 
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+
 import { getAllSlugs, getPost } from "@/lib/blog"
 import { ogContentType, ogSize, renderOgImage } from "@/lib/og-image"
 

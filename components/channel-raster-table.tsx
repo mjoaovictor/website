@@ -1,4 +1,5 @@
-import { CHANNEL_RASTERS, type ArfcnRange, type ChannelRaster } from "nr-arfcn"
+import { type ArfcnRange, CHANNEL_RASTERS, type ChannelRaster } from "nr-arfcn"
+
 import {
   Table,
   TableBody,
@@ -54,8 +55,8 @@ function RasterTable({ rasters }: { rasters: readonly ChannelRaster[] }) {
             {/* One Band cell per band, as in TS 38.104, spanning all of its rasters */}
             {rasters[index - 1]?.band !== raster.band && (
               <TableCell
-                rowSpan={rasters.filter(({ band }) => band === raster.band).length}
                 className="pl-0 font-mono font-bold"
+                rowSpan={rasters.filter(({ band }) => band === raster.band).length}
               >
                 {raster.band}
               </TableCell>
@@ -86,8 +87,8 @@ function RasterTable({ rasters }: { rasters: readonly ChannelRaster[] }) {
 // Channel rasters of every band from TS 38.104 clause 5.4.2.3, collapsed by default
 export function ChannelRasterTable() {
   return (
-    <details className="my-8 not-prose group">
-      <summary className="py-3 text-sm cursor-pointer select-none text-muted-foreground hover:text-foreground">
+    <details className="not-prose group my-8">
+      <summary className="cursor-pointer py-3 text-sm text-muted-foreground select-none hover:text-foreground">
         <span className="group-open:hidden">Show</span>
         <span className="hidden group-open:inline">Hide</span> Table
       </summary>

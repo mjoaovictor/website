@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "cn"
-import { Check, Link as LinkIcon, Share as ShareIcon, Share2 } from "lucide-react"
+import { Check, Link as LinkIcon, Share2 } from "lucide-react"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { WhatsAppIcon } from "@/components/icons"

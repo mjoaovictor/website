@@ -1,0 +1,111 @@
+---
+title: "5GMM Cause Codes"
+description: "How does a UE react when the network rejects it?"
+date: 2026-12-20
+---
+
+A UE sends a Registration Request. The AMF answers with a Registration Reject and 5GMM cause #11.
+
+From that moment, the UE stops selecting that PLMN automatically. A reboot does not change it.
+
+Another UE receives 5GMM cause #22 instead. It waits a while and tries again.
+
+Why do two causes lead to such different behavior?
+
+## What Is a 5GMM Cause?
+
+A 5GMM cause is how the network tells the UE why it rejected a request or ended the UE's registration.
+
+5GMM stands for 5GS Mobility Management. It handles registration, mobility, security, and the NAS signalling connection between the UE and the AMF.
+
+Depending on the cause, the UE retries, waits, moves to another cell, searches for another network or stops trying.
+
+The 5GMM cause is a single-octet IE, defined in [3GPP TS 24.501](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3370). The network sends it in three messages:
+
+- Registration Reject
+- Service Reject
+- De-registration Request (network-initiated)
+
+## Four Kinds of Reaction
+
+Most 5GMM causes fall into one of four groups, based on how the UE reacts. 3GPP does not group them this way, but each group answers one question. Is the problem the subscription? The area? The load? The identity?
+
+### The USIM Becomes Invalid
+
+5GMM causes #3 (illegal UE), #6 (illegal ME) and #7 (5GS services not allowed) point to a problem with the subscription or the device itself. Retrying cannot fix that.
+
+The UE considers the USIM invalid for 5GS services until it is switched off or the UICC is removed. On a UE configured to use timer T3245, the USIM also becomes valid again when T3245 expires.
+
+### The Area Becomes Forbidden
+
+These causes block a part of the network, not the UE.
+
+| Cause | Name | UE Reaction |
+| :---- | :---- | :---- |
+| #11 | PLMN not allowed | Adds the PLMN to the forbidden PLMN list and looks for another network. |
+| #12 | Tracking Area not allowed | Adds the TA to the 5GS forbidden TAs for regional provision of service and stays in limited service. |
+| #13 | Roaming not allowed in this Tracking Area | Adds the TA to the 5GS forbidden TAs for roaming and stays in limited service (or optionally looks for another network). |
+| #15 | No suitable cells in Tracking Area | Adds the TA to the 5GS forbidden TAs for roaming and searches for a suitable cell in another TA. |
+
+The two forbidden TA lists are temporary. They are cleared when the UE is switched off, when the UICC is removed, and periodically every 12 to 24 hours.
+
+The forbidden PLMN list is different. It is stored on the USIM and survives a reboot. The HPLMN is never added to this list, so a #11 from the home network does not prevent the UE from selecting its own operator.
+
+### The Network Asks for Patience
+
+These causes do not forbid anything. The rejection is temporary, so the UE waits and tries again later. The only question is how long it waits.
+
+5GMM cause #22 (congestion) usually comes with timer T3346. The UE does not try again until T3346 expires.
+
+If T3346 is missing, or the cause has no rule of its own, the UE falls back to a retry counter. It retries every 10 s (T3511). After five failures, it waits 12 minutes (T3502) before trying again. The reject can set a different T3502, but the UE only uses it if the message is integrity protected.
+
+### The Identity Must Be Rebuilt
+
+These causes mean the network has lost track of the UE, so the UE may need to register again. They arrive in a reject to a mobility or periodic registration update, or in a Service Reject. A UE never gets them in a rejection to an initial registration.
+
+5GMM cause #9 (UE identity cannot be derived by the network) means the AMF cannot tell who the UE is. It cannot map the 5G-GUTI to a context. The UE deletes its 5G-GUTI and starts a new initial registration, now identified by its SUCI.
+
+5GMM cause #10 (implicitly de-registered) means the UE is no longer registered. The network may have de-registered it after the implicit de-registration timer expired, or its context may no longer exist in the AMF, for example after an AMF restart. The UE keeps its 5G-GUTI and starts a new initial registration.
+
+## Reading It
+
+The smallest Registration Reject has four octets.
+
+```
+7e 00 44 0b
+```
+
+| Octet | Value | Field |
+| :---- | :---- | :---- |
+| 1 | 0x7e | Extended protocol discriminator: 5GS mobility management |
+| 2 | 0x00 | Spare half octet + security header type 0 (plain NAS) |
+| 3 | 0x44 | Message type: registration reject |
+| 4 | 0x0b | 5GMM cause: #11 PLMN not allowed |
+
+The 5GMM cause is a mandatory field.
+
+A congestion reject adds the optional T3346 value IE. Its IEI is 0x5f and it is a TLV of type GPRS timer 2.
+
+```
+7e 00 44 16 5f 01 21
+```
+
+Here 0x16 is cause #22, and 5f 01 21 asks for 1 minute.
+
+<Callout>
+"TLV of type GPRS timer 2" describes two things: how the IE is encoded (TLV) and what kind of value it holds (GPRS timer 2).
+
+TLV is one of the IE formats defined in [3GPP TS 24.007](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1014). The IE starts with a type octet (the IEI, here 0x5f), then a length octet, then the value. An optional IE needs the IEI to say which IE it is, and the length lets a UE skip an IE it doesn't know.
+
+GPRS timer 2 is a value type defined in [3GPP TS 24.008](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1015). It takes one octet. Bits 8-6 give the unit (000 = 2 s, 001 = 1 min, 010 = 6 min, 111 = deactivated). Bits 5-1 give the value, from 0 to 31.
+
+So 5f 01 21 reads as IEI 0x5f, length 1, and 001 00101 = unit 1 minute, value 1, so 1 minutes.
+</Callout>
+
+## Back To The Opening Question
+
+5GMM cause #11 put the PLMN in the forbidden PLMN list. That list lives on the USIM, so it normally survives a reboot. 5GMM, EMM, GMM and MM share the same list, so the UE also stops selecting that PLMN on LTE, 3G and 2G. The PLMN leaves the list after a manual selection followed by a successful registration, or when T3245 expires on a UE configured to use it.
+
+5GMM cause #22 only started a timer. When T3346 expired, the UE tried again.
+
+Both causes fill the same octet, but their scope differs. 5GMM cause #11 is a verdict on where the UE may register. 5GMM cause #22 only asks it to wait.

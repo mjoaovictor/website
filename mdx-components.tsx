@@ -2,6 +2,7 @@ import { cn } from "cn"
 import type { MDXComponents } from "mdx/types"
 
 import { ChannelRasterTable } from "@/components/channel-raster-table"
+import { CopyButton } from "@/components/copy-button"
 import { QosModelDiagram } from "@/components/qos-model-diagram"
 import {
   Table,
@@ -58,17 +59,25 @@ const components: MDXComponents = {
   tbody: TableBody,
   tr: TableRow,
   th: TableHead,
-  td: TableCell,
+  // Prose cells can hold sentences, so they wrap instead of scrolling the table.
+  td: ({ className, ...props }) => (
+    <TableCell className={cn("whitespace-normal", className)} {...props} />
+  ),
   // Focusable so keyboard users can scroll wide code in browsers that don't do it natively.
+  // text-foreground replaces prose's pre color, which assumes a dark background
+  // and is all that plaintext tokens get, since Shiki gives them no theme color.
   pre: ({ className, ...props }) => (
-    <pre
-      className={cn(
-        "rounded-lg border bg-muted px-0 text-sm leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        className,
-      )}
-      tabIndex={0}
-      {...props}
-    />
+    <div className="relative my-6">
+      <pre
+        className={cn(
+          "my-0 rounded-lg border bg-muted pr-12 pl-0 text-sm leading-6 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          className,
+        )}
+        tabIndex={0}
+        {...props}
+      />
+      <CopyButton />
+    </div>
   ),
   // rehype-pretty-code tags block code with data-language; anything else is inline.
   code: ({ className, ...props }) =>

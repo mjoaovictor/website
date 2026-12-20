@@ -1,5 +1,6 @@
 import { cn } from "cn"
 import type { MDXComponents } from "mdx/types"
+import type { ReactNode } from "react"
 
 import { ChannelRasterTable } from "@/components/channel-raster-table"
 import { CopyButton } from "@/components/copy-button"
@@ -43,11 +44,15 @@ const components: MDXComponents = {
     />
   ),
   // Asides the reader needs (definitions, worked examples), so text stays full contrast.
-  Callout: ({ children }) => (
+  // The title sits tight against the first block below it, which keeps its own prose margin otherwise.
+  Callout: ({ title, children }: { title: string; children: ReactNode }) => (
     <div
-      className="my-8 rounded-lg border border-accent/30 bg-accent/10 px-5 py-1 dark:border-accent/40 dark:bg-accent/15"
+      className="my-8 rounded-lg bg-accent/8 px-5 py-1 dark:bg-accent/12 [&>:nth-child(2)]:mt-2"
       role="note"
     >
+      <p className="mt-4 mb-0 font-sans font-semibold">
+        {title}
+      </p>
       {children}
     </div>
   ),
@@ -86,7 +91,8 @@ const components: MDXComponents = {
     ) : (
       <code
         className={cn(
-          "rounded bg-muted px-1.5 py-0.5 before:content-none after:content-none",
+          // A translucent tint, unlike bg-muted, sits on any surface, including callouts.
+          "rounded bg-foreground/6 px-1.5 py-0.5 before:content-none after:content-none",
           className,
         )}
         {...props}

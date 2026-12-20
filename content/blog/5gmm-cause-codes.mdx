@@ -84,22 +84,22 @@ The smallest Registration Reject has four octets.
 
 The 5GMM cause is a mandatory field.
 
-A congestion reject adds the optional T3346 value IE. Its IEI is 0x5f and it is a TLV of type GPRS timer 2.
+A congestion reject adds the optional T3346 value IE. Its IEI is `0x5f` and it is a TLV of type GPRS timer 2.
 
 ```
 7e 00 44 16 5f 01 21
 ```
 
-Here 0x16 is cause #22, and 5f 01 21 asks for 1 minute.
+Here `0x16` is cause #22, and `5f 01 21` is the T3346 value IE.
 
 <Callout>
 "TLV of type GPRS timer 2" describes two things: how the IE is encoded (TLV) and what kind of value it holds (GPRS timer 2).
 
-TLV is one of the IE formats defined in [3GPP TS 24.007](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1014). The IE starts with a type octet (the IEI, here 0x5f), then a length octet, then the value. An optional IE needs the IEI to say which IE it is, and the length lets a UE skip an IE it doesn't know.
+TLV is one of the IE formats defined in [3GPP TS 24.007](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1014). The IE starts with a type octet (the IEI, `0x5f`), then a length octet (`0x01`), then the value (`0x21`). An optional IE needs the IEI to say which IE it is, and the length lets a UE skip an IE it doesn't know.
 
-GPRS timer 2 is a value type defined in [3GPP TS 24.008](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1015). It takes one octet. Bits 8-6 give the unit (000 = 2 s, 001 = 1 min, 010 = 6 min, 111 = deactivated). Bits 5-1 give the value, from 0 to 31.
+GPRS timer 2 is a value type defined in [3GPP TS 24.008](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1015). It takes one octet. Bits 8-6 give the unit (`000` = 2s, `001` = 1 min, `010` = 6 min, `111` = deactivated). Bits 5-1 give the value, from 0 to 31.
 
-So 5f 01 21 reads as IEI 0x5f, length 1, and 001 00101 = unit 1 minute, value 1, so 1 minutes.
+So `5f 01 21` sets T3346 to 1 × 1 minute = 1 minute.
 </Callout>
 
 ## Back To The Opening Question

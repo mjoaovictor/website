@@ -45,14 +45,19 @@ const components: MDXComponents = {
   ),
   // Asides the reader needs (definitions, worked examples), so text stays full contrast.
   // The title sits tight against the first block below it, which keeps its own prose margin otherwise.
-  Callout: ({ title, children }: { title: string; children: ReactNode }) => (
+  Callout: ({ title, children }: { title?: string; children: ReactNode }) => (
     <div
-      className="my-8 rounded-lg bg-accent/8 px-5 py-1 dark:bg-accent/12 [&>:nth-child(2)]:mt-2"
+      className={cn(
+        "my-8 rounded-lg bg-accent/8 px-5 py-1 dark:bg-accent/12",
+        title && "[&>:nth-child(2)]:mt-2",
+      )}
       role="note"
     >
-      <p className="mt-4 mb-0 font-sans font-semibold">
-        {title}
-      </p>
+      {title && (
+        <p className="mt-4 mb-0 font-sans font-semibold">
+          {title}
+        </p>
+      )}
       {children}
     </div>
   ),

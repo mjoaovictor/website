@@ -15,10 +15,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     notFound()
   }
 
-  return renderOgImage({
-    title: post.meta.title,
-    description: post.meta.description,
-  })
+  return renderOgImage({ title: post.meta.title })
 }
 
 export async function generateStaticParams() {

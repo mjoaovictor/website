@@ -33,10 +33,7 @@ const ACCENT_TICK_INDEX = 62
 // The ticks are a frequency raster; the accent tick is the selected channel.
 const ticks = Array.from({ length: TICK_COUNT }, (_, index) => index)
 
-export function renderOgImage({ title, description }: {
-  title: string
-  description?: string
-}) {
+export function renderOgImage({ title }: { title: string }) {
   return new ImageResponse(
     (
       <div
@@ -58,36 +55,23 @@ export function renderOgImage({ title, description }: {
             padding: `${MARGIN}px ${MARGIN}px 0`,
           }}
         >
-          <div style={{ fontFamily: "Geist Mono", fontSize: 30, color: colors.muted }}>
+          <div style={{ fontFamily: "Geist Mono", fontSize: 48, color: colors.muted }}>
             {host}
           </div>
           <div
             style={{
               marginTop: 72,
-              fontSize: 60,
+              fontSize: 110,
               fontWeight: 600,
-              lineHeight: 1.2,
+              lineHeight: 1.1,
               letterSpacing: "-0.03em",
               display: "block",
-              lineClamp: 3,
+              // Only two lines fit above the ticks at this size
+              lineClamp: 2,
             }}
           >
             {title}
           </div>
-          {description && (
-            <div
-              style={{
-                marginTop: 28,
-                fontSize: 30,
-                lineHeight: 1.4,
-                color: colors.muted,
-                display: "block",
-                lineClamp: 2,
-              }}
-            >
-              {description}
-            </div>
-          )}
         </div>
         <div
           style={{

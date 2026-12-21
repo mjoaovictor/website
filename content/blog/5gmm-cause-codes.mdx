@@ -18,7 +18,9 @@ A 5GMM cause is how the network tells the UE why it rejected a request or ended 
 
 5GMM stands for 5GS Mobility Management. It handles registration, mobility, security, and the NAS signalling connection between the UE and the AMF.
 
-Depending on the cause, the UE retries, waits, moves to another cell, searches for another network or stops trying.
+Its counterpart is 5GSM (5GS Session Management), which handles [PDU Sessions](/blog/5g-pdu-sessions) between the UE and the SMF and has its own set of causes.
+
+Depending on the 5GMM cause, the UE retries, waits, moves to another cell, searches for another network or stops trying.
 
 The 5GMM cause is a single-octet IE (Information Element), defined in [3GPP TS 24.501](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3370). The network sends it when it rejects the UE or ends its registration:
 

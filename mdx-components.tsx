@@ -2,6 +2,7 @@ import { cn } from "cn"
 import type { MDXComponents } from "mdx/types"
 import type { ReactNode } from "react"
 
+import { FiveGmmCauseCodes } from "@/components/5gmm-cause-codes"
 import { ChannelRasterTable } from "@/components/channel-raster-table"
 import { CopyButton } from "@/components/copy-button"
 import { QosModelDiagram } from "@/components/qos-model-diagram"
@@ -63,6 +64,7 @@ const components: MDXComponents = {
   ),
   ChannelRasterTable,
   QosModelDiagram,
+  FiveGmmCauseCodes,
   // Markdown tables share the shadcn Table styling used by the tools.
   table: Table,
   thead: TableHeader,

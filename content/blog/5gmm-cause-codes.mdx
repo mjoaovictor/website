@@ -20,11 +20,13 @@ A 5GMM cause is how the network tells the UE why it rejected a request or ended 
 
 Depending on the cause, the UE retries, waits, moves to another cell, searches for another network or stops trying.
 
-The 5GMM cause is a single-octet IE, defined in [3GPP TS 24.501](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3370). The network sends it in three messages:
+The 5GMM cause is a single-octet IE (Information Element), defined in [3GPP TS 24.501](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3370). The network sends it when it rejects the UE or ends its registration:
 
 - Registration Reject
 - Service Reject
 - De-registration Request (network-initiated)
+
+The same IE also appears in other NAS messages. The UE uses it in Authentication Failure and Security Mode Reject. The network uses it in DL NAS Transport when it cannot forward a message.
 
 ## Four Kinds of Reaction
 
@@ -109,3 +111,9 @@ So `5f 01 21` sets T3346 to 1 × 1 minute = 1 minute.
 5GMM cause #22 only started a timer. When T3346 expired, the UE tried again.
 
 Both causes fill the same octet, but their scope differs. 5GMM cause #11 is a verdict on where the UE may register. 5GMM cause #22 only asks it to wait.
+
+## All 5GMM Cause Codes
+
+The list below has every 5GMM cause code in 3GPP TS 24.501.
+
+<FiveGmmCauseCodes />

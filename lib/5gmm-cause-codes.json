@@ -1,0 +1,410 @@
+{
+  "source": {
+    "spec": "TS 24.501",
+    "version": "20.1.0",
+    "values_clause": "9.11.3.2",
+    "note": "Explanations and UE reactions are summaries, not spec text. Reactions describe the main PLMN case and leave out SNPN, single-registration and multi-access details."
+  },
+  "causes": [
+    {
+      "value": 3,
+      "hex": "0x03",
+      "name": "Illegal UE",
+      "direction": "network_to_ue",
+      "explanation": "The network refuses the UE because its identity is not acceptable or it failed authentication.",
+      "ue_reaction": "Sets 5U3 ROAMING NOT ALLOWED and deletes 5G-GUTI, last visited TAI, TAI list and ngKSI. Treats the USIM as invalid for 5GS until switch-off, UICC removal or T3245 expiry. Enters 5GMM-DEREGISTERED.NO-SUPI."
+    },
+    {
+      "value": 5,
+      "hex": "0x05",
+      "name": "PEI not accepted",
+      "direction": "network_to_ue",
+      "explanation": "The network does not accept an emergency registration that uses only the PEI as identity.",
+      "ue_reaction": "Enters 5GMM-DEREGISTERED.NO-SUPI. Applies only to initial registration for emergency services."
+    },
+    {
+      "value": 6,
+      "hex": "0x06",
+      "name": "Illegal ME",
+      "direction": "network_to_ue",
+      "explanation": "The device itself is not acceptable to the network, for example because it is on a prohibited list.",
+      "ue_reaction": "Same as #3: 5U3, deletes 5G-GUTI, last visited TAI, TAI list and ngKSI, and treats the USIM as invalid for 5GS until switch-off, UICC removal or T3245 expiry."
+    },
+    {
+      "value": 7,
+      "hex": "0x07",
+      "name": "5GS services not allowed",
+      "direction": "network_to_ue",
+      "explanation": "The subscription does not allow the UE to use 5GS services.",
+      "ue_reaction": "Sets 5U3 and deletes 5G-GUTI, last visited TAI, TAI list and ngKSI. Treats the USIM as invalid for 5GS services until switch-off, UICC removal or T3245 expiry. Enters 5GMM-DEREGISTERED.NO-SUPI."
+    },
+    {
+      "value": 9,
+      "hex": "0x09",
+      "name": "UE identity cannot be derived by the network",
+      "direction": "network_to_ue",
+      "explanation": "The network cannot map the 5G-GUTI or 5G-S-TMSI to a UE, for example because no context exists or the integrity check failed.",
+      "ue_reaction": "Sets 5U2 NOT UPDATED, deletes 5G-GUTI, last visited TAI, TAI list and ngKSI, then starts a new initial registration. Not applicable to initial registration."
+    },
+    {
+      "value": 10,
+      "hex": "0x0a",
+      "name": "Implicitly de-registered",
+      "direction": "network_to_ue",
+      "explanation": "The network has already de-registered the UE, for example after the implicit de-registration timer expired or an AMF restart.",
+      "ue_reaction": "Enters 5GMM-DEREGISTERED.NORMAL-SERVICE, deletes any mapped or partial native security context and starts a new initial registration. In an initial registration reject it applies only to wireline access (5G-RG acting for an AUN3 device)."
+    },
+    {
+      "value": 11,
+      "hex": "0x0b",
+      "name": "PLMN not allowed",
+      "direction": "network_to_ue",
+      "explanation": "The subscription or operator determined barring does not allow the UE in this PLMN.",
+      "ue_reaction": "Sets 5U3, deletes 5G-GUTI, last visited TAI, TAI list, ngKSI and equivalent PLMNs, resets the registration attempt counter and stores the PLMN in the forbidden PLMN list. Starts T3245 if configured. Enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs PLMN selection."
+    },
+    {
+      "value": 12,
+      "hex": "0x0c",
+      "name": "Tracking area not allowed",
+      "direction": "network_to_ue",
+      "explanation": "The HPLMN does not allow the UE to operate in this tracking area. Unlike #15, it does not trigger a search for another TA.",
+      "ue_reaction": "Sets 5U3, deletes last visited TAI and TAI list, resets the registration attempt counter and stores the TAI in 5GS forbidden tracking areas for regional provision of service. Enters 5GMM-DEREGISTERED.LIMITED-SERVICE."
+    },
+    {
+      "value": 13,
+      "hex": "0x0d",
+      "name": "Roaming not allowed in this tracking area",
+      "direction": "network_to_ue",
+      "explanation": "The PLMN offers roaming to the UE, but not in this tracking area.",
+      "ue_reaction": "Sets 5U3, deletes last visited TAI and TAI list, resets the registration attempt counter and stores the TAI in 5GS forbidden tracking areas for roaming. Enters LIMITED-SERVICE or PLMN-SEARCH and performs PLMN selection."
+    },
+    {
+      "value": 15,
+      "hex": "0x0f",
+      "name": "No suitable cells in tracking area",
+      "direction": "network_to_ue",
+      "explanation": "The UE may not operate in this tracking area but should find an allowed one in the same or an equivalent PLMN.",
+      "ue_reaction": "Sets 5U3, deletes last visited TAI and TAI list, resets the registration attempt counter and stores the TAI in 5GS forbidden tracking areas for roaming. Enters LIMITED-SERVICE and searches for a suitable cell in another TA."
+    },
+    {
+      "value": 20,
+      "hex": "0x14",
+      "name": "MAC failure",
+      "direction": "ue_to_network",
+      "explanation": "The USIM finds that the MAC in the AUTHENTICATION REQUEST is not valid.",
+      "ue_reaction": "Sent by the UE in AUTHENTICATION FAILURE. The UE then follows the abnormal-case handling in 5.4.1.3.7."
+    },
+    {
+      "value": 21,
+      "hex": "0x15",
+      "name": "Synch failure",
+      "direction": "ue_to_network",
+      "explanation": "The USIM finds that the SQN in the AUTHENTICATION REQUEST is out of range.",
+      "ue_reaction": "Sent by the UE in AUTHENTICATION FAILURE together with an AUTS re-synchronization token."
+    },
+    {
+      "value": 22,
+      "hex": "0x16",
+      "name": "Congestion",
+      "direction": "network_to_ue",
+      "explanation": "The network is congested.",
+      "ue_reaction": "With a valid T3346 value: sets 5U2, resets the registration attempt counter, enters ATTEMPTING-REGISTRATION and starts T3346. Uses the network value if the reject is integrity protected, otherwise a random value from the TS 24.008 default range. Retries when T3346 stops or expires."
+    },
+    {
+      "value": 23,
+      "hex": "0x17",
+      "name": "UE security capabilities mismatch",
+      "direction": "ue_to_network",
+      "explanation": "The replayed UE security capabilities in the SECURITY MODE COMMAND do not match what the UE sent.",
+      "ue_reaction": "Sent by the UE in SECURITY MODE REJECT."
+    },
+    {
+      "value": 24,
+      "hex": "0x18",
+      "name": "Security mode rejected, unspecified",
+      "direction": "ue_to_network",
+      "explanation": "The UE rejects the SECURITY MODE COMMAND for another reason.",
+      "ue_reaction": "Sent by the UE in SECURITY MODE REJECT."
+    },
+    {
+      "value": 26,
+      "hex": "0x1a",
+      "name": "Non-5G authentication unacceptable",
+      "direction": "ue_to_network",
+      "explanation": "The separation bit in the AMF field of AUTN is 0, so the vector is not for 5G.",
+      "ue_reaction": "Sent by the UE in AUTHENTICATION FAILURE."
+    },
+    {
+      "value": 27,
+      "hex": "0x1b",
+      "name": "N1 mode not allowed",
+      "direction": "network_to_ue",
+      "explanation": "Subscription or operator policy does not allow the UE to use N1 mode in this PLMN.",
+      "ue_reaction": "Sets 5U3, deletes 5G-GUTI, last visited TAI, TAI list and ngKSI, resets the registration attempt counter and enters LIMITED-SERVICE. Disables N1 mode for that access, and for the other access too if the message was integrity protected."
+    },
+    {
+      "value": 28,
+      "hex": "0x1c",
+      "name": "Restricted service area",
+      "direction": "network_to_ue",
+      "explanation": "The UE asked for service in a non-allowed area or outside its allowed area.",
+      "ue_reaction": "Enters 5GMM-REGISTERED.NON-ALLOWED-SERVICE, waits for the N1 NAS signalling connection release and performs a mobility registration update. Service requests are limited until the UE enters an allowed area."
+    },
+    {
+      "value": 31,
+      "hex": "0x1f",
+      "name": "Redirection to EPC required",
+      "direction": "network_to_ue",
+      "explanation": "Operator policy does not allow the UE in 5GCN and redirects it to EPC.",
+      "ue_reaction": "Sets 5U3, deletes 5G-GUTI, last visited TAI, TAI list and ngKSI, resets the registration attempt counter. Enables E-UTRA, disables N1 mode for 3GPP access and enters NO-CELL-AVAILABLE. Abnormal if the UE did not indicate CIoT or S1 mode support."
+    },
+    {
+      "value": 36,
+      "hex": "0x24",
+      "name": "IAB-node operation not authorized",
+      "direction": "network_to_ue",
+      "explanation": "A UE acting as an IAB-node is not authorized for IAB operation.",
+      "ue_reaction": "Applies only to a UE operating as an IAB-node over 3GPP access. Sets 5U3, deletes 5G-GUTI, last visited TAI, TAI list and ngKSI, and stores the PLMN in the forbidden PLMN list before PLMN selection."
+    },
+    {
+      "value": 43,
+      "hex": "0x2b",
+      "name": "LADN not available",
+      "direction": "network_to_ue",
+      "explanation": "User-plane resources for a PDU session were not set up because the UE is outside the LADN service area.",
+      "ue_reaction": "Received per PDU session in the PDU session reactivation result error cause IE. The UE keeps the registration and the affected PDU session stays without user-plane resources."
+    },
+    {
+      "value": 62,
+      "hex": "0x3e",
+      "name": "No network slices available",
+      "direction": "network_to_ue",
+      "explanation": "No network slice is allowed for the UE. Only sent when the UE included a requested NSSAI.",
+      "ue_reaction": "Sets 5U2, enters ATTEMPTING-REGISTRATION or PLMN-SEARCH and resets the registration attempt counter. Then acts per rejected S-NSSAI cause, for example starting T3526 for maximum number of UEs reached."
+    },
+    {
+      "value": 65,
+      "hex": "0x41",
+      "name": "Maximum number of PDU sessions reached",
+      "direction": "network_to_ue",
+      "explanation": "The network has reached the maximum number of simultaneous PDU sessions for the UE.",
+      "ue_reaction": "Received in DL NAS TRANSPORT. The UE tells 5GSM that its message was not forwarded."
+    },
+    {
+      "value": 67,
+      "hex": "0x43",
+      "name": "Insufficient resources for specific slice and DNN",
+      "direction": "network_to_ue",
+      "explanation": "Not enough resources for the requested slice and DNN combination.",
+      "ue_reaction": "Received in DL NAS TRANSPORT. The UE tells 5GSM that its message was not forwarded due to S-NSSAI and DNN congestion control, with the back-off timer value."
+    },
+    {
+      "value": 69,
+      "hex": "0x45",
+      "name": "Insufficient resources for specific slice",
+      "direction": "network_to_ue",
+      "explanation": "Not enough resources for the requested slice.",
+      "ue_reaction": "Received in DL NAS TRANSPORT. The UE tells 5GSM that its message was not forwarded due to S-NSSAI congestion control, with the back-off timer value. Also used as a per-PDU-session reactivation error."
+    },
+    {
+      "value": 71,
+      "hex": "0x47",
+      "name": "ngKSI already in use",
+      "direction": "ue_to_network",
+      "explanation": "The ngKSI in the AUTHENTICATION REQUEST is already tied to a security context stored in the UE.",
+      "ue_reaction": "Sent by the UE in AUTHENTICATION FAILURE."
+    },
+    {
+      "value": 72,
+      "hex": "0x48",
+      "name": "Non-3GPP access to 5GCN not allowed",
+      "direction": "network_to_ue",
+      "explanation": "The subscription does not allow access to 5GCN over non-3GPP access.",
+      "ue_reaction": "Over non-3GPP access: sets 5U3, deletes last visited TAI and TAI list, resets the registration attempt counter and disables N1 mode for non-3GPP access. Abnormal if received over 3GPP access."
+    },
+    {
+      "value": 73,
+      "hex": "0x49",
+      "name": "Serving network not authorized",
+      "direction": "network_to_ue",
+      "explanation": "The home network did not authorize the serving network.",
+      "ue_reaction": "Sets 5U3, deletes 5G-GUTI, last visited TAI, TAI list, ngKSI and equivalent PLMNs, resets the registration attempt counter and stores the PLMN in the forbidden PLMN list before PLMN selection."
+    },
+    {
+      "value": 74,
+      "hex": "0x4a",
+      "name": "Temporarily not authorized for this SNPN",
+      "direction": "network_to_ue",
+      "explanation": "The UE has no subscription for this SNPN or is not allowed onboarding services there.",
+      "ue_reaction": "Applies only in SNPN access operation mode. Sets 5U3, deletes 5G-GUTI, last visited TAI, TAI list, ngKSI and equivalent SNPNs, resets the registration attempt counter and marks the SNPN as temporarily forbidden."
+    },
+    {
+      "value": 75,
+      "hex": "0x4b",
+      "name": "Permanently not authorized for this SNPN",
+      "direction": "network_to_ue",
+      "explanation": "The UE has no subscription, an expired subscription or no onboarding permission for an SNPN with a globally unique identity.",
+      "ue_reaction": "Applies only in SNPN access operation mode with a globally unique SNPN identity. Same cleanup as #74, but the SNPN is marked as permanently forbidden."
+    },
+    {
+      "value": 76,
+      "hex": "0x4c",
+      "name": "Not authorized for this CAG or authorized for CAG cells only",
+      "direction": "network_to_ue",
+      "explanation": "The CAG-ID of the cell is not in the UE's allowed CAG list, or the UE may only use CAG cells and is on a non-CAG cell.",
+      "ue_reaction": "Sets 5U3 and resets the registration attempt counter. Updates its CAG information list from the reject when one is included, then selects a cell or PLMN according to the updated list. Discarded if not integrity protected."
+    },
+    {
+      "value": 77,
+      "hex": "0x4d",
+      "name": "Wireline access area not allowed",
+      "direction": "network_to_ue",
+      "explanation": "A 5G-RG or W-AGF is not allowed to access 5GCN from this wireline access area.",
+      "ue_reaction": "Applies only over wireline access. Sets 5U3, deletes 5G-GUTI, last visited TAI, TAI list and ngKSI, and resets the registration attempt counter."
+    },
+    {
+      "value": 78,
+      "hex": "0x4e",
+      "name": "PLMN not allowed to operate at the present UE location",
+      "direction": "network_to_ue",
+      "explanation": "The PLMN may not operate where the UE is. Only for PLMN and access technology combinations with satellite features.",
+      "ue_reaction": "Sets 5U3, deletes last visited TAI and TAI list, stores the PLMN (and location, if known) in the list of PLMNs not allowed at the present location with a timer, then performs PLMN selection. Discarded if not integrity protected."
+    },
+    {
+      "value": 79,
+      "hex": "0x4f",
+      "name": "UAS services not allowed",
+      "direction": "network_to_ue",
+      "explanation": "The UE asked for UAS services that it is not allowed to use.",
+      "ue_reaction": "Sets 5U2, enters ATTEMPTING-REGISTRATION or PLMN-SEARCH and resets the registration attempt counter. A retry to the same PLMN must not request UAS services again."
+    },
+    {
+      "value": 80,
+      "hex": "0x50",
+      "name": "Disaster roaming for the determined PLMN with disaster condition not allowed",
+      "direction": "network_to_ue",
+      "explanation": "The AMF cannot provide disaster roaming for the PLMN with the disaster condition.",
+      "ue_reaction": "Sets 5U2, enters PLMN-SEARCH, deletes 5G-GUTI, last visited TAI, TAI list and ngKSI, resets the registration attempt counter. Does not try disaster roaming on this PLMN again for 12 to 24 hours."
+    },
+    {
+      "value": 81,
+      "hex": "0x51",
+      "name": "Selected N3IWF is not compatible with the allowed NSSAI",
+      "direction": "network_to_ue",
+      "explanation": "The N3IWF the UE selected cannot serve the allowed slices.",
+      "ue_reaction": "Sets 5U2, enters ATTEMPTING-REGISTRATION or PLMN-SEARCH and resets the registration attempt counter. Can reselect an N3IWF using the identifier in the reject. Discarded if not integrity protected."
+    },
+    {
+      "value": 82,
+      "hex": "0x52",
+      "name": "Selected TNGF is not compatible with the allowed NSSAI",
+      "direction": "network_to_ue",
+      "explanation": "The TNGF the UE selected cannot serve the allowed slices.",
+      "ue_reaction": "Sets 5U2, enters ATTEMPTING-REGISTRATION or PLMN-SEARCH and resets the registration attempt counter. Can reselect a TNGF using the TNAN information in the reject. Discarded if not integrity protected."
+    },
+    {
+      "value": 90,
+      "hex": "0x5a",
+      "name": "Payload was not forwarded",
+      "direction": "network_to_ue",
+      "explanation": "The AMF could not forward the payload.",
+      "ue_reaction": "Received in DL NAS TRANSPORT. The UE tells 5GSM that its message was not forwarded due to a routing failure, and ignores any back-off timer."
+    },
+    {
+      "value": 91,
+      "hex": "0x5b",
+      "name": "DNN not supported or not subscribed in the slice",
+      "direction": "network_to_ue",
+      "explanation": "The DNN is not supported or not subscribed in the selected or requested slice.",
+      "ue_reaction": "Received in DL NAS TRANSPORT. The UE tells 5GSM that its message was not forwarded, with the back-off timer value if present."
+    },
+    {
+      "value": 92,
+      "hex": "0x5c",
+      "name": "Insufficient user-plane resources for the PDU session",
+      "direction": "network_to_ue",
+      "explanation": "The UPF has no user-plane resources for the PDU session.",
+      "ue_reaction": "Received in DL NAS TRANSPORT, or per PDU session as a reactivation error. When to retry is up to the UE."
+    },
+    {
+      "value": 93,
+      "hex": "0x5d",
+      "name": "Onboarding services terminated",
+      "direction": "network_to_ue",
+      "explanation": "The network de-registers the UE because its onboarding services ended.",
+      "ue_reaction": "Received in a network-initiated DEREGISTRATION REQUEST. Outside SNPN access operation mode, the UE enters PLMN-SEARCH."
+    },
+    {
+      "value": 94,
+      "hex": "0x5e",
+      "name": "User plane positioning not authorized",
+      "direction": "network_to_ue",
+      "explanation": "The subscription does not authorize user plane positioning.",
+      "ue_reaction": "Received in DL NAS TRANSPORT with a UPP-CMI container. The UE tells the location services application that user plane positioning is not authorized."
+    },
+    {
+      "value": 95,
+      "hex": "0x5f",
+      "name": "Semantically incorrect message",
+      "direction": "both",
+      "explanation": "A received message has semantically incorrect contents.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, and the UE should set the registration attempt counter to 5, which starts T3502."
+    },
+    {
+      "value": 96,
+      "hex": "0x60",
+      "name": "Invalid mandatory information",
+      "direction": "both",
+      "explanation": "A received message has a non-semantical error in a mandatory IE.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, and the UE should set the registration attempt counter to 5. The UE also sends #96 in 5GMM STATUS for mandatory IE errors."
+    },
+    {
+      "value": 97,
+      "hex": "0x61",
+      "name": "Message type non-existent or not implemented",
+      "direction": "both",
+      "explanation": "The receiver does not know or does not implement the message type.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, and the UE should set the registration attempt counter to 5. The UE also sends #97 in 5GMM STATUS for unknown message types."
+    },
+    {
+      "value": 98,
+      "hex": "0x62",
+      "name": "Message type not compatible with protocol state",
+      "direction": "both",
+      "explanation": "The message type is not expected in the receiver's protocol state.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, counted by the registration attempt counter. The UE also sends #98 in 5GMM STATUS."
+    },
+    {
+      "value": 99,
+      "hex": "0x63",
+      "name": "Information element non-existent or not implemented",
+      "direction": "both",
+      "explanation": "The message has an IE the receiver does not recognize, but the IE is not needed to process the message.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, and the UE should set the registration attempt counter to 5."
+    },
+    {
+      "value": 100,
+      "hex": "0x64",
+      "name": "Conditional IE error",
+      "direction": "both",
+      "explanation": "The message has a missing, unexpected or syntactically incorrect conditional IE.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, counted by the registration attempt counter. The UE also sends #100 in 5GMM STATUS."
+    },
+    {
+      "value": 101,
+      "hex": "0x65",
+      "name": "Message not compatible with protocol state",
+      "direction": "both",
+      "explanation": "The message is incompatible with the receiver's protocol state.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, counted by the registration attempt counter."
+    },
+    {
+      "value": 111,
+      "hex": "0x6f",
+      "name": "Protocol error, unspecified",
+      "direction": "both",
+      "explanation": "A protocol error that no other protocol error cause covers. Any unknown cause value is also treated as #111.",
+      "ue_reaction": "In a REGISTRATION REJECT: abnormal case, and the UE should set the registration attempt counter to 5, which starts T3502 (default 12 min) at once."
+    }
+  ]
+}
